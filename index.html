@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diksha Agrawal — Social Media Marketer, Content Strategist & Social Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Serif:ital@1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf4e6;--ink:#17120e;--card:#fff;--red:#ff4d2e;--lime:#c8e070;--lilac:#c8b6ff;--sun:#ffd23f;--mint:#9ff0d0;--mute:#5d544a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15110d;--ink:#fbf4e6;--card:#211b15;--mute:#b3a898}}
+:root[data-theme="dark"]{--bg:#15110d;--ink:#fbf4e6;--card:#211b15;--mute:#b3a898}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.big{font-family:'Bricolage Grotesque',Impact,sans-serif;font-weight:800;line-height:.95;margin:0;letter-spacing:-.03em}
+em{font:italic 400 1.1em 'Instrument Serif',Georgia,serif;letter-spacing:0}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+#blob{position:fixed;width:340px;height:340px;border-radius:50%;background:var(--lime);opacity:.35;filter:blur(70px);pointer-events:none;z-index:0;left:0;top:0;transition:transform .25s ease-out}
+main,nav,footer{position:relative;z-index:1}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+nav b{font:800 20px 'Bricolage Grotesque';background:var(--ink);color:var(--bg);padding:2px 12px;border-radius:99px}
+nav a{text-decoration:none;font-weight:600;font-size:14px;margin-left:16px}nav a:hover{color:var(--red)}
+.hero{padding:70px 0 40px;position:relative}
+.hero h1{font-size:clamp(54px,12.5vw,150px)}
+.hl{background:var(--lime);color:#17120e;padding:0 .1em;border-radius:8px}
+.hero .sub{max-width:52ch;font-size:19px;margin:26px 0;color:var(--mute)}
+.btn{display:inline-block;background:var(--red);color:#17120e;font-weight:600;padding:14px 26px;border:2px solid var(--ink);border-radius:99px;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:.15s;margin:0 10px 12px 0}
+.btn:hover{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}.btn.w{background:var(--card);color:var(--ink)}
+.stk{position:absolute;border:2px solid #17120e;color:#17120e;font:800 15px 'Bricolage Grotesque';text-align:center;display:grid;place-items:center;border-radius:50%;box-shadow:4px 4px 0 var(--ink);animation:wob 5s ease-in-out infinite}
+.s1{right:2%;top:30px;width:128px;height:128px;background:var(--sun);transform:rotate(12deg)}
+.s2{right:16%;top:250px;width:104px;height:104px;background:var(--lilac);transform:rotate(-10deg);animation-delay:-2s}
+@keyframes wob{50%{translate:0 -10px;rotate:6deg}}
+.hook{margin-top:38px;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:22px 24px;max-width:600px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.2deg)}
+.hook small{font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.hook p{font:800 26px/1.1 'Bricolage Grotesque';margin:10px 0 14px;min-height:58px}
+.hook button{font:600 14px Inter;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:9px 18px;cursor:pointer}
+.mq{background:#17120e;color:#fbf4e6;border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-1.5deg);margin:36px -20px 0}
+.mq div{display:inline-block;animation:mq 26s linear infinite;font:800 30px 'Bricolage Grotesque'}
+.mq span{margin:0 22px}.mq i{color:#ff4d2e;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:100px 0}
+.eb{display:inline-block;background:var(--lilac);color:#17120e;border:2px solid var(--ink);border-radius:99px;padding:3px 16px;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}
+h2{font-size:clamp(40px,7vw,86px);margin-bottom:36px;max-width:15ch}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:34px}
+.vs div{border:2px solid var(--ink);border-radius:22px;padding:28px;box-shadow:6px 6px 0 var(--ink)}
+.vs .a{background:var(--card);transform:rotate(-1deg)}.vs .b{background:var(--lime);color:#17120e;transform:rotate(1deg)}
+.vs small{font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.7}.vs p{font:800 28px/1.05 'Bricolage Grotesque';margin:10px 0 0}
+.story{columns:2;column-gap:44px;color:var(--mute)}.story p{margin:0 0 16px;break-inside:avoid}
+.bento{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tile{border:2px solid var(--ink);border-radius:22px;padding:24px;min-height:210px;color:#17120e;box-shadow:5px 5px 0 var(--ink);transition:.25s;position:relative}
+.tile:hover{transform:rotate(-2.5deg) translateY(-6px) scale(1.03)}
+.tile .e{font-size:38px}.tile h3{font-size:24px;margin:14px 0 8px}.tile p{margin:0;font-size:15px}
+.tile:nth-child(5n+1){background:var(--sun)}.tile:nth-child(5n+2){background:var(--mint)}.tile:nth-child(5n+3){background:var(--lilac)}.tile:nth-child(5n+4){background:var(--lime)}.tile:nth-child(5n){background:#ffb3a1}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tabs button{font:800 22px 'Bricolage Grotesque';background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:10px 24px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.tabs button.on{background:var(--red);color:#17120e}
+.panel{border:2px solid var(--ink);border-radius:28px;background:var(--card);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.nums{display:flex;flex-wrap:wrap;background:#17120e;color:#fbf4e6}
+.nums div{flex:1 1 200px;padding:34px 30px;border-right:2px solid rgba(251,244,230,.25)}
+.nums b{display:block;font:800 clamp(56px,9vw,100px)/1 'Bricolage Grotesque';color:#ffd23f;letter-spacing:-.04em}
+.nums span{font-size:14px;opacity:.85}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cols div{padding:30px;border-right:2px solid var(--ink)}
+.cols h4{margin:0 0 10px;font:800 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.cols p{margin:0;color:var(--mute);font-size:15px}
+.tg{padding:0 30px 26px;display:flex;flex-wrap:wrap;gap:8px}.tg span{border:2px solid var(--ink);border-radius:99px;padding:3px 14px;font-size:13px;font-weight:600}
+.end{background:var(--red);color:#17120e;border-block:2px solid var(--ink);text-align:center;padding:110px 0}
+.end h2{max-width:none;font-size:clamp(46px,10vw,130px);margin-inline:auto}
+.end .btn{background:#17120e;color:#fbf4e6;box-shadow:4px 4px 0 #fbf4e6;border-color:#17120e}
+.end .btn.w{background:#fbf4e6;color:#17120e}
+footer{padding:26px 0;font-size:13px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(40px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media(max-width:760px){.vs{grid-template-columns:1fr}.story{columns:1}.stk{display:none}section{padding:70px 0}.cols div{border-right:0;border-bottom:2px solid var(--ink)}nav a{margin-left:10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="blob"></div>
+<nav><div class="wrap"><b>DA ✦</b><div><a href="#about">About</a><a href="#bring">Skills</a><a href="#work">Work</a><a href="#contact">Hire me</a></div></div></nav>
+<main>
+<header class="hero"><div class="wrap">
+<div class="stk s1">4 YEARS<br>IN THE<br>GAME</div><div class="stk s2">25+<br>BRANDS</div>
+<span class="eb">Social Media Marketer · Content Strategist · Social Analyst</span>
+<h1>Every post<br>needs a <span class="hl">reason</span><br>to <em>exist.</em></h1>
+<p class="sub">I’m Diksha Agrawal, a social media marketer, content strategist and social analyst. I read the data and the people behind it, work out why someone should care, then build the content, campaigns and shoots that make them care.</p>
+<a class="btn" href="mailto:diksha.agrawal@gmail.com">Let’s make something ↗</a><a class="btn w" href="#work">See the receipts</a>
+<div class="hook"><small>Hook machine · press the button</small><p id="hk">Nobody is waiting for your post. Make them need it.</p><button id="hb">Another hook ↻</button></div>
+</div>
+<div class="mq"><div id="mq"></div></div>
+</header>
+
+<section id="about"><div class="wrap rv">
+<span class="eb">About</span><h2>Marketing is human behaviour in disguise.</h2>
+<div class="vs"><div class="a"><small>Most people ask</small><p>“What should we post today?”</p></div><div class="b"><small>I ask</small><p>“Who’s scrolling, what do they feel, and why would they stop?”</p></div></div>
+<div class="story"><p>I started where most social careers start: with a feed to fill. The more brands I worked with, the clearer it got. Accounts don’t stall because of a lack of posting. They stall because nobody decided what the content was <em>for</em>.</p>
+<p>Across 25+ brands, from retail to fashion to lifestyle, I’ve owned the full chain: strategy, content calendars, scripts, creative direction, shoot coordination, influencer partnerships and execution.</p>
+<p>As a social analyst, I treat every post as a question and the numbers as the answer. I look at what people watched, saved, shared and skipped, then feed it back into the next round of content.</p>
+<p>I’m also exploring AI-assisted workflows and automation, because the best marketers of the next decade will pair taste with leverage.</p></div>
+</div></section>
+
+<section id="bring" style="padding-top:20px"><div class="wrap rv">
+<span class="eb">What I bring</span><h2>Nine tools. One brain.</h2>
+<div class="bento" id="bento"></div>
+</div></section>
+
+<section id="work" style="padding-top:20px"><div class="wrap rv">
+<span class="eb">Selected work</span><h2>Receipts, not adjectives.</h2>
+<div class="tabs" id="tabs"></div><div class="panel" id="panel"></div>
+</div></section>
+
+<section class="end" id="contact"><div class="wrap rv">
+<h2>Got a brand that deserves <em>better?</em></h2>
+<a class="btn" href="mailto:diksha.agrawal@gmail.com">Email me ↗</a><a class="btn w" href="https://www.instagram.com/dikshasdiaryy/">Instagram ↗</a>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Diksha Agrawal · made with a reason</div></footer>
+<script>
+var hooks=["Nobody is waiting for your post. Make them need it.","Stop posting. Start giving people a reason to stop scrolling.","The first second is the whole campaign.","Your brand isn’t boring. Your hook is.","People don’t buy products. They buy who they feel like when they use them.","Everyone’s invited. That’s a strategy, not a slogan."];
+var hi=0;document.getElementById('hb').onclick=function(){hi=(hi+1)%hooks.length;document.getElementById('hk').textContent=hooks[hi]};
+var words=["STRATEGY","STORYTELLING","HOOKS","SHOOTS","COMMUNITY","CAMPAIGNS","ANALYTICS","INSIGHTS","PSYCHOLOGY","INFLUENCERS"],m="";
+for(var k=0;k<2;k++)words.forEach(function(w){m+="<span>"+w+"</span><i>✦</i>"});
+document.getElementById('mq').innerHTML=m+m;
+var sk=[["🧠","Social Media Strategy","Platform-native pillars and rhythms tied to business goals, not vanity metrics."],["🗂️","Content Strategy","Calendars built on audience insight and industry-specific content opportunities."],["💡","Campaign Ideation","Turning a business objective into an idea people want to watch, share and remember."],["🎯","Brand Positioning","Finding the sentence a brand can own, then making every touchpoint say it."],["✍️","Copy & Storytelling","Hooks that earn the first second, scripts that hold attention, captions that close."],["🤝","Influencer Marketing","Choosing creators for fit, briefing them well, running collabs end to end."],["🎬","Content Production","Shot lists, talent, locations and a smooth day on set."],["📊","Social Analytics","Reading reach, engagement and audience behaviour to see what works, then connecting content to the funnel."],["🤖","AI & Automation","AI for research, ideation and workflows, with human judgement in charge."]];
+document.getElementById('bento').innerHTML=sk.map(function(s){return '<div class="tile"><div class="e">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>'}).join('');
+var br=[
+{n:"Kalyan Silks",nums:[[18.2,"K",1,"followers, up from 10.9K in one month"],[10,"x",0,"reach lift, ~1M to ~10M"]],c:"A new store had opened in Malleshwaram. The brief: build awareness and drive footfall to it.",i:"A new location only works if people know it exists, so the content had to make them want to visit, not just scroll.",d:"Developed campaign concepts around the launch, translated brand positioning into platform-specific content, coordinated shoots and influencer collaborations, and ran execution.",t:["Campaign concepts","Brand positioning","Influencers","Copywriting"]},
+{n:"Loco Bear",nums:[[5,"K+",0,"new followers in two weeks"],[4,"%",0,"increase in footfall"]],c:"Two goals: drive footfall and build brand awareness from a low base.",i:"People simply didn’t know Loco Bear existed. Discovery was the real problem, so awareness came first and footfall followed.",d:"Led the content strategy, built a community around the brand, ran influencer marketing, and planned and directed shoots, turning raw ideas into content with a life of its own.",t:["Content strategy","Community building","Influencer marketing","Shoot coordination"]},
+{n:"Marca Bold",nums:[[10,"K",0,"followers in two months"],[3,"%",0,"increase in sales"]],c:"A plus-size fashion brand with an awareness problem. Not enough people knew Marca Bold, or felt it was made for them.",i:"Two festive stories. <b>“Everyone’s Invited”</b> (Diwali): whatever your hair, complexion or size, you’re invited. <b>“The Gift That Fits”</b> (Christmas): a gifting campaign told through a girl’s feelings.",d:"Conceived both campaigns as stories rather than sale announcements, brought in influencers to carry them, and executed end to end so every woman felt welcome in the moment.",t:["Campaign ideation","Storytelling","Influencer marketing","Festive marketing"]}];
+var tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+function count(el){var to=+el.dataset.to,dec=+el.dataset.d,suf=el.dataset.s,t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function show(x){var b=br[x];[].forEach.call(tabs.children,function(e,j){e.className=j==x?'on':''});
+panel.innerHTML='<div class="nums">'+b.nums.map(function(n){return '<div><b data-to="'+n[0]+'" data-s="'+n[1]+'" data-d="'+n[2]+'">0</b><span>'+n[3]+'</span></div>'}).join('')+'</div><div class="cols"><div><h4>The challenge</h4><p>'+b.c+'</p></div><div><h4>The thinking</h4><p>'+b.i+'</p></div><div><h4>What I did</h4><p>'+b.d+'</p></div></div><div class="tg">'+b.t.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div>';
+[].forEach.call(panel.querySelectorAll('b[data-to]'),count)}
+br.forEach(function(b,x){var e=document.createElement('button');e.textContent=b.n;e.onclick=function(){show(x)};tabs.appendChild(e)});show(0);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
+[].forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)});
+var bl=document.getElementById('blob');window.addEventListener('pointermove',function(e){bl.style.transform='translate('+(e.clientX-170)+'px,'+(e.clientY-170)+'px)'});
+</script>
+</body>
+</html>
