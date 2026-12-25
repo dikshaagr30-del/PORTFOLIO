@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gulmohar Lane Clinic demo</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14233f;--sky:#8ed3ee;--red:#cf3617;--sun:#ffd34d;--pale:#e3f4fb}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:24px}
+p{margin:0;max-width:62ch}a{color:inherit}svg{display:block}button,input,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}.btn:hover{background:#a92a10}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section{padding-block:clamp(48px,7vw,88px)}
+.still *,.still *::before{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:var(--ink);color:#fff;font-size:14px;padding:8px 0}
+.demo .in{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between}
+#still{background:none;border:1px solid #fff;border-radius:4px;color:#fff;font-size:14px;min-height:32px;padding:2px 12px;cursor:pointer}
+.hero{position:relative;background:var(--sky);min-height:clamp(620px,56vw,740px);overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}.hero .in{position:relative}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 26px;padding-block:14px}
+nav b{font:700 24px "Baloo 2",sans-serif;margin-right:auto}
+nav a:not(.btn){text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:500}nav a:not(.btn):hover{text-decoration:underline}
+.lead{max-width:500px;padding-top:clamp(18px,4vw,54px)}.lead p{font-size:19px;margin:12px 0 20px}
+#now{display:inline-flex;gap:10px;align-items:center;background:#fff;border-radius:10px;padding:9px 16px;font-weight:500;margin-top:16px}
+#now i{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}#now.open i{background:#1f8a4c}
+.cl{animation:cl 24s ease-in-out infinite alternate}.cl+.cl{animation-duration:32s}@keyframes cl{from{transform:translateX(-60px)}to{transform:translateX(80px)}}
+.crown{transform-origin:1040px 420px;animation:sw 6s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-.8deg)}to{transform:rotate(1.1deg)}}
+.pet{animation:fall 9s linear infinite}@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translate(-130px,330px) rotate(400deg);opacity:0}}
+.auto{animation:drive 14s cubic-bezier(.2,.6,.3,1) infinite}@keyframes drive{0%{transform:translateX(-420px)}30%,72%{transform:none}100%{transform:translateX(900px)}}
+.shake{animation:bump .22s ease-in-out infinite alternate}@keyframes bump{to{transform:translateY(-1.6px)}}
+.door{animation:door 14s infinite}@keyframes door{0%,34%{transform:none}40%,60%{transform:translateX(-34px)}66%,100%{transform:none}}
+@media(max-width:700px){.hero{min-height:850px}.hero>svg{top:auto;bottom:0;height:410px}}
+@media(max-width:560px){nav b{font-size:20px}nav .btn{order:2;padding-inline:14px}nav{column-gap:14px}nav a:not(.btn){order:3}}
+</style>
+<div class="demo"><div class="in">Sample website by Diksha. Gulmohar Lane Clinic is made up, and its timings and fees are examples. <button type="button" id="still" aria-pressed="false">Pause animation</button></div></div>
+<header class="hero">
+<svg id="pic" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a small clinic beside a flowering gulmohar tree, with an auto-rickshaw outside">
+<defs><clipPath id="dr"><rect x="742" y="428" width="96" height="124"/></clipPath></defs>
+<g fill="#fff" opacity=".75"><path class="cl" d="M420 130q26-46 78-26 40-40 92-4 56-6 58 30z"/><path class="cl" d="M860 90q22-36 62-20 34-30 72 0 40-2 44 20z"/></g>
+<path d="M0 470q160-60 330-26t340-30 530 20v210H0z" fill="#6bbfdc"/>
+<g fill="#4aa3c4"><path d="M40 470h70v90H40zM120 440h56v120h-56zM330 450h80v110h-80zM420 480h60v80h-60z"/></g>
+<!-- clinic -->
+<path d="M600 288h380v264H600z" fill="#fff"/><path d="M892 288h88v264h-88z" fill="#d7e6ee"/>
+<path d="M588 272h404v22H588z" fill="#14233f"/><path d="M616 300h222v46H616z" fill="#cf3617"/>
+<text x="727" y="330" text-anchor="middle" fill="#fff" font-family="'Baloo 2',sans-serif" font-weight="700" font-size="21">Gulmohar Lane Clinic</text>
+<g><rect x="626" y="366" width="84" height="62" fill="#ffd34d"/><rect x="626" y="446" width="84" height="66" fill="#ffd34d"/><rect x="912" y="366" width="50" height="62" fill="#ffd34d"/><rect x="912" y="446" width="50" height="66" fill="#ffd34d"/><path d="M668 366v62M668 446v66M937 366v62M937 446v66" stroke="#14233f" stroke-width="5"/><path d="M626 428h84v7h-84zM626 512h84v7h-84zM912 428h50v7h-50zM912 512h50v7h-50z" fill="#14233f"/></g>
+<rect x="742" y="428" width="96" height="124" fill="#ffe9a6"/><path d="M770 552v-44q0-14 14-14h12q14 0 14 14v44z" fill="#2b7fa3"/><circle cx="790" cy="478" r="13" fill="#8a5a3c"/>
+<g clip-path="url(#dr)"><path class="door" d="M742 428h48v124h-48z" fill="#5fb4d3"/><path d="M790 428h48v124h-48z" fill="#5fb4d3"/><path d="M796 484h6v22h-6z" fill="#14233f"/></g>
+<path d="M730 418h120v12H730z" fill="#14233f"/><path d="M722 384h136l14 36H708z" fill="#cf3617"/><path d="M749 384h27l2 36h-35zM803 384h27l7 36h-34z" fill="#fff"/>
+<path d="M726 552h128v10H726z" fill="#b9ccd6"/>
+<!-- tree -->
+<path d="M1030 560q14-90-6-150l22-6q8 34 14 58 10-34 34-60l14 10q-36 60-32 148z" fill="#5b3a2a"/>
+<g class="crown"><g fill="#a92a10"><ellipse cx="1040" cy="300" rx="180" ry="82"/><ellipse cx="940" cy="350" rx="100" ry="46"/><ellipse cx="1140" cy="356" rx="110" ry="50"/></g><g fill="#e2492a"><ellipse cx="1030" cy="278" rx="168" ry="68"/><ellipse cx="930" cy="334" rx="86" ry="36"/><ellipse cx="1142" cy="338" rx="96" ry="38"/></g><g fill="#ff7a4f"><ellipse cx="980" cy="256" rx="70" ry="24"/><ellipse cx="1100" cy="268" rx="60" ry="20"/><ellipse cx="910" cy="322" rx="40" ry="13"/><ellipse cx="1150" cy="322" rx="46" ry="14"/></g><g fill="#3d8b57"><ellipse cx="1050" cy="352" rx="44" ry="13"/><ellipse cx="960" cy="378" rx="34" ry="10"/><ellipse cx="1120" cy="390" rx="40" ry="11"/></g></g>
+<path d="M0 552h1200v88H0z" fill="#2c3f63"/><path d="M0 552h1200v14H0z" fill="#dfeaf0"/><path d="M40 606h90M220 606h90M400 606h90M580 606h90M760 606h90M940 606h90M1120 606h80" stroke="#fff" stroke-width="5" opacity=".7"/>
+<g fill="#cf3617"><ellipse cx="1010" cy="560" rx="9" ry="3"/><ellipse cx="1080" cy="558" rx="8" ry="3"/><ellipse cx="960" cy="562" rx="8" ry="3"/><ellipse cx="1150" cy="561" rx="9" ry="3"/><ellipse cx="900" cy="559" rx="7" ry="3"/></g>
+<g id="pets"></g>
+<g class="auto"><g class="shake"><path d="M560 566q2-66 28-76h84q22 4 26 40l22 12q8 6 8 24z" fill="#ffd34d"/><path d="M584 498q8-14 20-14h62q18 0 26 18l-6 6H584z" fill="#1f6d43"/><path d="M556 566h174v14q0 8-8 8H566q-10 0-10-10z" fill="#1f6d43"/><path d="M596 510h34v34h-38zM640 510h38l10 34h-48z" fill="#14233f"/><circle cx="661" cy="524" r="9" fill="#8a5a3c"/><path d="M718 554h10v10h-10z" fill="#fff"/></g><g fill="#0b1426"><circle cx="594" cy="590" r="15"/><circle cx="704" cy="590" r="15"/></g><g fill="#dfeaf0"><circle cx="594" cy="590" r="6"/><circle cx="704" cy="590" r="6"/></g></g>
+</svg>
+<div class="in"><nav aria-label="Main"><b>Gulmohar Lane Clinic</b><a href="#board">Who's in</a><a href="#doctors">Doctors and fees</a><a href="#bring">What to bring</a><a class="btn" href="#ask">Request a visit</a></nav>
+<div class="lead"><h1>Know which doctor is in before you leave home</h1><p>Three doctors for children, skin and bones, under one roof and close to the bus stop.</p><a class="btn" href="#board">See this week's timings</a><br><div id="now"><i></i><span></span></div></div></div>
+</header>
+<main>
+<style>
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
+.days button{min-height:46px;padding:6px 18px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;font-weight:500}.days button[aria-pressed=true]{background:var(--ink);color:#fff}
+.row{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center;padding-block:12px;border-top:1px solid #c9d8e2}
+.row b{font-size:18px;line-height:1.2}.track{position:relative;height:56px;background:var(--pale);border-radius:8px}
+.track button{position:absolute;top:0;bottom:0;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;font-size:16px;padding:0 4px;line-height:1.15}.track button:hover{background:#a92a10}
+.track span{position:absolute;inset:0;display:flex;align-items:center;padding-left:16px;color:#41566f}
+.axis{display:grid;grid-template-columns:190px 1fr;gap:18px;font-size:14px}.axis div{display:flex;justify-content:space-between}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:6px}.axis{grid-template-columns:1fr}.axis>span{display:none}.track button{font-size:14px}}
+</style>
+<section id="board"><div class="in"><h2>Who's in this week</h2><p style="margin-top:8px">Pick a day, then tap a time to request it.</p><div class="days" id="days" role="group" aria-label="Day"></div><div id="rows"></div><div class="axis"><span></span><div><span>9 am</span><span>noon</span><span>3 pm</span><span>6 pm</span><span>9 pm</span></div></div></div></section>
+<style>
+#doctors{background:var(--sky)}#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;background:#fff}
+#cards article{padding:26px 26px 28px;display:flex;flex-direction:column;gap:9px;border-left:1px solid #c9d8e2}#cards article:first-child{border:0}
+#cards strong{font:700 34px/1 "Baloo 2",sans-serif}#cards small{font-size:15px;color:#3a4d66}#cards svg{width:92px;height:92px}
+@media(max-width:800px){#cards{grid-template-columns:1fr}#cards article{border-left:0;border-top:1px solid #c9d8e2}}
+</style>
+<section id="doctors"><div class="in"><h2>Doctors and consultation fees</h2><p style="margin-top:8px">A real site shows each doctor's name, qualifications and registration number here.</p><div id="cards"></div></div></section>
+<style>
+#bring .g{display:grid;grid-template-columns:1fr 1.4fr;gap:28px 64px;align-items:start}
+#bring ul{list-style:none;padding:0;margin:0}#bring li{padding:13px 0 13px 42px;border-bottom:1px solid #c9d8e2;position:relative;font-size:18px}
+#bring li::before{content:"";position:absolute;left:4px;top:17px;width:18px;height:10px;border:solid var(--red);border-width:0 0 4px 4px;transform:rotate(-45deg)}
+label{display:block;font-weight:700;margin-bottom:5px}input:not([type=checkbox]),select{width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:17px}
+@media(max-width:760px){#bring .g{grid-template-columns:1fr}}
+</style>
+<section id="bring"><div class="in g"><div><h2>What to bring</h2><p style="margin:10px 0 20px">A few minutes at home can save you a second trip.</p><label for="who">I'm seeing the</label><select id="who"></select></div><ul id="list" aria-live="polite"></ul></div></section>
+<style>
+#ask{background:var(--sun)}#ask .g{display:grid;grid-template-columns:1fr 1.3fr;gap:30px 64px}
+#form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.full{grid-column:1/-1}.err{color:#8a1408;font-weight:700;font-size:15px}
+.ok{display:grid;grid-template-columns:26px 1fr;gap:10px;font-weight:400;align-items:start}.ok input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink)}
+#ask .btn{background:var(--ink)}#ask .btn:hover{background:#0a1428}
+.emer{margin-top:22px;border:3px solid var(--red);background:#fff;padding:14px 18px;border-radius:10px}
+#done{background:#fff;padding:26px;border-radius:10px}#done pre{font:inherit;white-space:pre-wrap;background:var(--pale);padding:14px;margin:12px 0 16px}
+footer{background:var(--ink);color:#fff;padding-block:34px}footer .in{display:flex;flex-wrap:wrap;gap:16px 60px;justify-content:space-between}
+@media(max-width:760px){#ask .g{grid-template-columns:1fr}}@media(max-width:440px){#form{grid-template-columns:1fr}}
+</style>
+<section id="ask"><div class="in g"><div><h2>Request a visit</h2><p style="margin-top:10px">The clinic calls back to confirm. Please don't write symptoms or send reports here. Tell the doctor in person.</p><p class="emer"><b>In an emergency, don't use this form.</b> Call 112 or go to the nearest hospital.</p></div>
+<div><form id="form" novalidate>
+<div><label for="doc">Doctor</label><select id="doc"></select></div><div><label for="slot">Day and time</label><select id="slot"></select></div>
+<div><label for="name">Your name</label><input id="name" autocomplete="name"><div class="err" id="nameE" role="alert"></div></div><div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel"><div class="err" id="phoneE" role="alert"></div></div>
+<div class="full"><label class="ok" for="agree"><input type="checkbox" id="agree"><span>The clinic may use my name and number to arrange this visit, and for nothing else.</span></label><div class="err" id="agreeE" role="alert"></div></div>
+<div class="full"><button class="btn">Request this visit</button></div></form>
+<div id="done" hidden tabindex="-1"><h3>This is what the front desk would see</h3><pre id="msg"></pre><p style="margin-bottom:14px">Nothing was sent, because this is a sample site.</p><button class="btn" type="button" id="again">Start again</button></div></div></div></section>
+</main>
+<footer><div class="in"><div><h3>Gulmohar Lane Clinic</h3><p>Sample clinic. Monday to Saturday, closed on Sunday.</p></div><div><h3>Website by Diksha</h3><p><a href="tel:+918269329173">+91 82693 29173</a></p></div></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),W=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const face=c=>`<svg viewBox="0 0 92 92" aria-hidden="true"><rect width="92" height="92" rx="12" fill="#ffd34d"/>${c}</svg>`;
+const D=[
+{n:"Children's doctor",q:'MD Paediatrics',s:'Newborns to age 16: check-ups, vaccinations, growth and common illnesses.',f:500,t:{1:[[10,13],[17,20]],2:[[10,13]],3:[[10,13],[17,20]],4:[[10,13]],5:[[10,13],[17,20]],6:[[10,13]]},b:['Vaccination card','Last prescription, if there is one',"Child's age and latest weight",'A favourite toy for the wait'],i:'<path d="M30 78V52q0-10 16-10t16 10v26z" fill="#cf3617"/><circle cx="46" cy="28" r="15" fill="#8a5a3c"/><path d="M31 26q2-16 15-16t15 16q-14-8-30 0z" fill="#14233f"/><path d="M62 56l14-10" stroke="#8a5a3c" stroke-width="7" stroke-linecap="round"/><circle cx="78" cy="38" r="9" fill="#2b7fa3"/>'},
+{n:'Skin doctor',q:'MD Dermatology',s:'Rashes, acne, hair and nail problems, and long-term skin conditions.',f:600,t:{2:[[11,15]],4:[[11,15]],6:[[11,15]]},b:['Creams and medicines you use now, in their boxes','Last prescription, if there is one','Any past test reports','Come without make-up on the area'],i:'<path d="M22 74q-4-26 8-34l4-22q5-5 8 0v18l3-24q5-5 8 0v24l5-20q5-4 8 1l-3 24 6-8q6-2 7 4L64 64l-6 14H26z" fill="#b57a54"/><path d="M66 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>'},
+{n:'Bone and joint doctor',q:'MS Orthopaedics',s:'Back, knee and shoulder pain, sprains, fractures and follow-up.',f:700,t:{1:[[16,20]],3:[[16,20]],5:[[16,20]],6:[[10,13]]},b:['X-rays or scans, with the reports','Last prescription, if there is one','Loose clothes, so the joint can be checked','Any brace or support you use'],i:'<g transform="rotate(40 46 46)" fill="#fff"><rect x="38" y="20" width="16" height="52"/><circle cx="37" cy="18" r="11"/><circle cx="55" cy="18" r="11"/><circle cx="37" cy="74" r="11"/><circle cx="55" cy="74" r="11"/></g>'}];
+const h=x=>(x%12||12)+(x<12?' am':' pm'),span=a=>`${h(a[0])} to ${h(a[1])}`;
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+const T=Date.UTC(p.year,p.month-1,p.day),dow=new Date(T).getUTCDay(),hr=p.hour+p.minute/60;
+const inNow=D.filter(d=>(d.t[dow]||[]).some(a=>hr>=a[0]&&hr<a[1]));
+$('now').className=inNow.length?'open':'';$('now').lastChild.textContent=inNow.length?`In now: ${inNow.map(d=>d.n.toLowerCase()).join(', ')}`:'No doctor is in right now. See the next timings below.';
+let day=dow||1;
+const slots=()=>{const d=D[$('doc').value],o=[];for(let k=0;k<8;k++){const u=new Date(T+k*864e5);for(const a of d.t[u.getUTCDay()]||[])if(k||hr<a[1]-.5)o.push([u.getUTCDay()+'-'+a[0],`${k?(k==1?'Tomorrow':W[u.getUTCDay()]+' '+u.getUTCDate()+' '+u.toLocaleString('en-IN',{month:'short',timeZone:'UTC'})):'Today'}, ${span(a)}`])}$('slot').innerHTML=o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')};
+const board=()=>{$('days').innerHTML=[1,2,3,4,5,6].map(i=>`<button type="button" data-d="${i}" aria-pressed="${i==day}">${W[i]}${i==dow?' (today)':''}</button>`).join('');
+$('rows').innerHTML=D.map((d,i)=>`<div class="row"><b>${d.n}</b><div class="track">${(d.t[day]||[]).map(a=>`<button type="button" data-i="${i}" data-s="${day}-${a[0]}" style="left:${(a[0]-9)/12*100}%;width:${(a[1]-a[0])/12*100}%" aria-label="${d.n}, ${W[day]}, ${span(a)}. Request this time">${h(a[0]).replace(' ','')} to ${h(a[1]).replace(' ','')}</button>`).join('')||`<span>Not in on ${W[day]}</span>`}</div></div>`).join('')};
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){day=+b.dataset.d;board();$('days').querySelector('[aria-pressed=true]').focus()}};
+$('cards').innerHTML=D.map((d,i)=>`<article>${face(d.i)}<h3>${d.n}</h3><small>${d.q}</small><p>${d.s}</p><div><strong>₹${d.f}</strong> <small>a consultation</small></div><small>${Object.entries(d.t).map(([k,v])=>`${W[k].slice(0,3)} ${v.map(a=>`${a[0]%12||12}–${h(a[1])}`).join(', ')}`).join('; ')}</small></article>`).join('');
+$('who').innerHTML=$('doc').innerHTML=D.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');
+const bring=()=>$('list').innerHTML=D[$('who').value].b.map(x=>`<li>${x}</li>`).join('');
+$('who').onchange=bring;$('doc').onchange=slots;
+const back=()=>{$('done').hidden=true;$('form').hidden=false};
+$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;back();$('doc').value=b.dataset.i;slots();const o=[...$('slot').options].find(x=>x.value==b.dataset.s);if(o)$('slot').value=o.value;$('ask').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('name').focus({preventScroll:true})};
+board();bring();slots();
+$('form').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim(),f=$('phone').value.trim(),ok=f.replace(/\D/g,'').length>=10,a=$('agree').checked;$('nameE').textContent=n?'':'Enter your name.';$('phoneE').textContent=ok?'':'Enter a phone number with at least 10 digits.';$('agreeE').textContent=a?'':'Tick this so the clinic can call you back.';if(!n||!ok||!a){$(!n?'name':!ok?'phone':'agree').focus();return}
+const d=D[$('doc').value];$('msg').textContent=`New visit request\n${n}, ${f}\n${d.n}\n${$('slot').selectedOptions[0].text}\nFee told to patient: ₹${d.f}`;e.target.reset();slots();$('form').hidden=true;$('done').hidden=false;$('done').focus()};
+$('again').onclick=()=>{back();$('name').focus()};
+$('pets').innerHTML=[[930,340],[990,320],[1050,350],[1110,330],[1160,360],[890,350],[1020,300]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path class="pet" d="M0 0q9-10 17 0-8 9-17 0z" fill="${i%2?'#ff7a4f':'#cf3617'}" style="animation-delay:-${i*1.7}s;animation-duration:${8+i%3*1.5}s"/></g>`).join('');
+const mq=matchMedia('(max-width:700px)'),fit=()=>$('pic').setAttribute('preserveAspectRatio',(mq.matches?'xMaxYMax':'xMidYMax')+' slice');mq.onchange=fit;fit();
+$('still').onclick=e=>{const on=document.body.classList.toggle('still');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Play animation':'Pause animation'};
+}
+</script>
+</body>
+</html>
