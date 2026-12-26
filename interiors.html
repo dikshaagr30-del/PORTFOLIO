@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kadapa Rooms demo</title>
+<meta name="description" content="Sample interior design studio website by Diksha.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14312f;--teal:#1f6460;--pink:#f2c4b3;--gold:#f5a800;--white:#fff;--wall:#2b7a74;--sofa:#f2a48c;--floor:#e9e2d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2{font-stretch:118%;font-weight:700;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px;font-weight:650;margin:0;line-height:1.2}
+p{margin:0;max-width:62ch}a{color:inherit}svg{display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;background:var(--gold);color:var(--ink);border:0;border-radius:4px;font-weight:650;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffbd2e}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section{padding-block:clamp(48px,7vw,92px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.demo .in{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between}
+#still{background:none;border:1px solid #fff;border-radius:4px;color:#fff;font-size:14px;min-height:32px;padding:2px 12px;cursor:pointer}
+.still *,.still *::before,.still *::after{animation-play-state:paused!important}
+.demo{background:var(--ink);color:#fff;font-size:14px;padding:8px 0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding-block:14px}
+nav b{font-size:23px;font-stretch:118%;font-weight:750;margin-right:auto}
+nav a:not(.btn){text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav a:not(.btn):hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:1.25fr 1fr;gap:16px 48px;align-items:end;padding-block:22px 34px}
+.top p{font-size:19px}
+.room{height:clamp(330px,46vw,600px);overflow:hidden;background:var(--wall)}
+#sofaG{transform-origin:660px 546px}.room svg{width:100%;height:100%}
+.room svg *{transition:fill .35s}#wallR,#wipe{transition:none!important}
+#wipe{transform-origin:600px 470px;transform:scale(0)}
+.lampG{transform-origin:892px 0;animation:swing 4.5s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
+.leaf path{transform-origin:1130px 420px;animation:swing 4s ease-in-out infinite alternate}.leaf path:nth-child(2){animation-duration:5.2s}.leaf path:nth-child(3){animation-duration:3.4s;animation-delay:-2s}
+.steam path{animation:steam 3.6s ease-out infinite;opacity:0}.steam path+path{animation-delay:-1.8s}@keyframes steam{0%{transform:translateY(8px);opacity:0}30%{opacity:.75}100%{transform:translateY(-26px);opacity:0}}
+.sun{animation:sun 14s ease-in-out infinite alternate}@keyframes sun{from{transform:translateY(-14px)}to{transform:translateY(74px)}}
+.shaft{animation:shaft 14s ease-in-out infinite alternate}@keyframes shaft{from{transform:translateX(-50px)}to{transform:translateX(60px)}}
+.tail{transform-origin:806px 282px;animation:tail 2.6s ease-in-out infinite alternate}@keyframes tail{from{transform:rotate(-7deg)}to{transform:rotate(16deg)}}
+.eyes{transform-origin:738px 258px;animation:blink 5s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.breath{transform-origin:770px 288px;animation:breath 3s ease-in-out infinite alternate}@keyframes breath{to{transform:scaleY(1.05)}}
+.pend{animation:pend 3.8s ease-in-out infinite alternate}.pend:nth-of-type(2){animation-delay:-1.4s}.pend:nth-of-type(3){animation-delay:-2.7s}@keyframes pend{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.bar i{transition:width .3s}
+.pick{background:var(--pink)}
+.pick .in{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:18px 44px;padding-block:20px;align-items:center}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:650;padding:0;margin-bottom:6px}
+.sw{display:flex;gap:8px}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;cursor:pointer;background:var(--c)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.pick output{justify-self:end;max-width:30ch;font-size:16px}
+@media(max-width:820px){.top{grid-template-columns:1fr}.pick .in{grid-template-columns:1fr 1fr}.pick output{justify-self:start;grid-column:1/-1}}
+@media(max-width:560px){nav .btn{order:2}nav a:not(.btn){order:3}nav{column-gap:20px}}
+@media(max-width:430px){.sw{gap:5px}.sw button{width:44px}.pick .in{grid-template-columns:1fr}}
+</style>
+<div class="demo"><div class="in">Sample website by Diksha. Kadapa Rooms is a made-up studio, and its projects and prices are examples. <button type="button" id="still" aria-pressed="false">Pause animation</button></div></div>
+<header class="in">
+  <nav aria-label="Main"><b>Kadapa Rooms</b><a href="#projects">Projects</a><a href="#process">How it works</a><a href="#budget">Budget</a><a class="btn" href="#visit">Book a visit</a></nav>
+  <div class="top"><h1>Homes that feel finished, down to the skirting</h1><p>We design and build interiors for flats, villas and small shops in Pune. Try a few colours on this living room, then tell us about yours.</p></div>
+</header>
+<div class="room">
+<svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrated living room with a sofa, arched window, plant and terrazzo floor">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe1a3"/><stop offset="1" stop-color="#f9b69c"/></linearGradient>
+    <pattern id="chips" width="120" height="70" patternUnits="userSpaceOnUse"><g opacity=".75"><path d="M8 12l14-5 8 9-13 7z" fill="#c9705a"/><path d="M58 8l10 3-2 10-12-2z" fill="#14312f"/><path d="M92 30l15-3 5 10-14 5z" fill="#d99a2b"/><path d="M36 42l11-6 9 8-9 8z" fill="#5b8f88"/><path d="M76 54l9-3 5 8-10 4z" fill="#c9705a"/><path d="M12 54l8-2 3 8-9 3z" fill="#8b857a"/><path d="M104 60l8-2 2 6-8 2z" fill="#14312f"/></g></pattern>
+    <clipPath id="win"><path d="M150 430V205a105 105 0 0 1 210 0v225z"/></clipPath>
+  </defs>
+  <rect id="wallR" width="1200" height="480" fill="var(--wall)"/><circle id="wipe" cx="600" cy="470" r="780"/>
+  <path class="shaft" d="M470 0h330L1080 480H690z" fill="#fff" opacity=".09"/>
+  <path d="M138 442V205a117 117 0 0 1 234 0v237z" fill="#fff"/>
+  <g clip-path="url(#win)"><rect x="150" y="100" width="210" height="330" fill="url(#sky)"/><circle class="sun" cx="300" cy="190" r="26" fill="#fff3d2"/><path d="M150 330q50-46 100-18t110-22v140H150z" fill="#7fae8c"/><path d="M150 372q70-32 120-8t90-10v76H150z" fill="#3d7f69"/><path d="M196 372v-88h42v88zM250 372v-58h34v58z" fill="#f7e3cf"/><path d="M226 284h12v88h-12zM274 314h10v58h-10z" fill="#e0b79c"/></g>
+  <path d="M251 100v330M150 215h210M150 322h210" stroke="#fff" stroke-width="8"/>
+  <rect x="124" y="436" width="262" height="14" fill="#fff"/><rect x="124" y="446" width="262" height="6" fill="#14312f" opacity=".2"/>
+  <rect y="464" width="1200" height="18" fill="#fff"/>
+  <rect y="480" width="1200" height="140" fill="var(--floor)"/><rect y="480" width="1200" height="140" fill="url(#chips)"/>
+  <rect y="480" width="1200" height="12" fill="#14312f" opacity=".16"/>
+  <g><rect x="560" y="92" width="122" height="156" fill="#14312f" opacity=".22"/><rect x="552" y="84" width="122" height="156" fill="#fff"/><rect x="564" y="96" width="98" height="132" fill="#f2c4b3"/><path d="M564 228v-46a49 49 0 0 1 98 0v46z" fill="#c9503d"/><circle cx="613" cy="134" r="18" fill="#f5a800"/></g>
+  <g><rect x="706" y="126" width="92" height="114" fill="#14312f" opacity=".22"/><rect x="698" y="118" width="92" height="114" fill="#fff"/><rect x="708" y="128" width="72" height="92" fill="#1f4f63"/><path d="M718 212q0-62 26-68t26 68z" fill="#f2e8d8"/></g>
+  <g class="lampG"><path d="M892 0v128" stroke="#14312f" stroke-width="4"/><path d="M836 190a56 62 0 0 1 112 0z" fill="#f5a800"/><path d="M912 134a56 62 0 0 1 36 56h-26q2-34-10-56z" fill="#c98200"/><ellipse cx="892" cy="190" rx="56" ry="9" fill="#ffe7a8"/><path d="M836 192h112l70 272H766z" fill="#ffe7a8" opacity=".13"/></g>
+  <ellipse cx="660" cy="560" rx="350" ry="46" fill="#14312f"/><ellipse cx="660" cy="556" rx="326" ry="38" fill="none" stroke="#f2c4b3" stroke-width="5"/>
+  <g fill="#14312f"><g class="breath"><path d="M724 290q-4-36 40-38 46-2 48 38z"/></g><path class="tail" d="M800 276q22 2 22 30t-14 40" fill="none" stroke="#14312f" stroke-width="10" stroke-linecap="round"/><path d="M714 262q-2-10 2-30l12 9q10-4 20 0l12-9q4 20 2 30-4 18-24 18t-24-18z"/><g class="eyes" fill="#f5a800"><circle cx="729" cy="258" r="4"/><circle cx="747" cy="258" r="4"/></g><path d="M735 266h6l-3 4z" fill="#f2a48c"/></g>
+  <g id="sofaG">
+  <ellipse cx="660" cy="546" rx="258" ry="16" fill="#071b1a" opacity=".45"/>
+  <path d="M452 520v26M868 520v26" stroke="#7a4a2c" stroke-width="14"/>
+  <path d="M456 330q0-46 46-46h316q46 0 46 46v150H456z" fill="var(--sofa)"/><path d="M660 286v130" stroke="#14312f" stroke-width="3" opacity=".18"/>
+  <path d="M456 408h408v32H456z" fill="#14312f" opacity=".14"/>
+  <rect x="470" y="412" width="188" height="62" rx="14" fill="var(--sofa)"/><rect x="662" y="412" width="188" height="62" rx="14" fill="var(--sofa)"/>
+  <rect x="470" y="412" width="380" height="14" rx="7" fill="#fff" opacity=".22"/>
+  <path d="M414 392q0-32 32-32t32 32v136h-52q-12 0-12-12zM842 392q0-32 32-32t32 32v124q0 12-12 12h-52z" fill="var(--sofa)"/>
+  <path d="M466 474h388v54H466z" fill="var(--sofa)"/><path d="M466 474h388v54H466zM874 360q32 0 32 32v124q0 12-12 12h-20z" fill="#14312f" opacity=".16"/>
+  <rect x="500" y="336" width="84" height="80" rx="10" fill="#fff" transform="rotate(-9 540 376)"/><path d="M512 362h60M512 382h60" stroke="#1f6460" stroke-width="5" transform="rotate(-9 540 376)"/>
+  <rect x="752" y="338" width="80" height="78" rx="10" fill="#f5a800" transform="rotate(8 792 378)"/>
+  </g>
+  <ellipse cx="1010" cy="552" rx="66" ry="10" fill="#071b1a" opacity=".25"/><path d="M976 446l-14 104M1044 446l14 104M1010 446v98" stroke="#7a4a2c" stroke-width="9"/><rect x="946" y="434" width="128" height="16" rx="8" fill="#a86a3f"/>
+  <path d="M986 434v-34h34v34z" fill="#fff"/><path d="M1020 408q15 0 15 10t-15 10" fill="none" stroke="#fff" stroke-width="5"/><rect x="1040" y="424" width="28" height="10" fill="#c9503d"/>
+  <g class="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M997 392q-8-9 0-18t0-18"/><path d="M1009 392q-8-9 0-18t0-18"/></g>
+  <g class="leaf" fill="#2f7a4f"><path d="M1128 420q-76-60-66-146 62 50 66 146z"/><path d="M1130 420q-6-120 44-184 26 96-44 184z" fill="#46976a"/><path d="M1130 420q36-88 90-92-10 78-90 92z"/><path d="M1126 420q-56-28-96-8 36 40 96 8z" fill="#46976a"/></g>
+  <path d="M1086 416h90l-13 128h-64z" fill="#c9503d"/><path d="M1146 416h30l-13 128h-28z" fill="#94352a"/>
+</svg>
+</div>
+<div class="pick"><div class="in" id="pick"></div></div>
+<main>
+<style>
+.head{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:end;margin-bottom:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:44px;padding:6px 16px;border:2px solid var(--ink);background:none;border-radius:4px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:34px 22px}
+#grid article{grid-column:span 5}#grid article.w{grid-column:span 7}
+#grid svg{width:100%;height:clamp(230px,29vw,370px);margin-bottom:12px}
+#grid.f article{grid-column:span 6}
+#grid p{font-size:16px}
+@media(max-width:680px){#grid article,#grid article.w,#grid.f article{grid-column:1/-1}}
+</style>
+<section id="projects"><div class="in">
+  <div class="head"><div><h2>Four sample projects</h2><p style="margin-top:10px">What we changed, how long it took and what it cost.</p></div><div class="tabs" id="tabs"></div></div>
+  <div id="grid"></div>
+</div></section>
+<style>
+#process{background:var(--teal);color:#fff}
+#process ol{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr 2fr 4fr 1fr;gap:0 4px}
+#process li{border-top:14px solid var(--pink);padding:14px 18px 0 0}
+#process li:nth-child(3){border-color:var(--gold)}
+#process li b{display:block;font-size:26px;font-stretch:118%;line-height:1.1;margin-bottom:8px}
+#process li p{font-size:16px;margin-top:4px}
+@media(max-width:820px){#process ol{grid-template-columns:1fr;gap:20px}#process li{border-top:0;border-left:14px solid var(--pink);padding:2px 0 2px 16px}}
+</style>
+<section id="process"><div class="in"><h2>From first visit to moving in, about 16 weeks</h2>
+<ol><li><b>1 week</b><h3>Visit</h3><p>We measure and listen.</p></li><li><b>4 weeks</b><h3>Design</h3><p>Layouts, drawings and a sample board. You approve an itemised quote before any work starts.</p></li><li><b>10 weeks</b><h3>Build</h3><p>One site supervisor, with photos sent to you every Friday. Joinery is made while civil and electrical work goes on.</p></li><li><b>1 week</b><h3>Handover</h3><p>Snag list, deep clean and keys.</p></li></ol></div></section>
+<style>
+#budget .g{display:grid;grid-template-columns:1fr 1fr;gap:34px 64px;align-items:center}
+label,.lab{display:block;font-weight:600;margin-bottom:6px}
+input:not([type=range]),select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--ink);border-radius:4px;background:#fff;font-size:17px}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal)}
+.f{display:grid;gap:18px}
+.sum{background:var(--pink);padding:clamp(24px,4vw,44px)}
+.sum output{display:block;font-size:clamp(34px,4.6vw,54px);font-weight:750;font-stretch:112%;line-height:1.05;margin:6px 0 18px}
+.bar{display:grid;grid-template-columns:8.5em 1fr;gap:10px;align-items:center;font-size:16px;margin-top:8px}
+.bar i{display:block;height:16px;background:var(--teal)}
+@media(max-width:760px){#budget .g{grid-template-columns:1fr}}
+</style>
+<section id="budget"><div class="in g"><div class="f"><h2>Work out a rough budget</h2><p>Example rates, to give you a starting point before we talk.</p>
+<div><label for="area">Carpet area: <span id="areaV"></span></label><input type="range" id="area" min="400" max="3000" step="50" value="950"></div>
+<div><label for="finish">Finish</label><select id="finish"><option value="1100">Essential: laminate, standard fittings</option><option value="1700" selected>Comfort: veneer, soft-close fittings</option><option value="2600">Premium: solid wood, stone, imported fittings</option></select></div></div>
+<div class="sum"><span>Likely range</span><output id="total" for="area finish"></output><div id="split"></div></div></div></section>
+<style>
+#visit{background:var(--gold)}
+#visit .g{display:grid;grid-template-columns:1fr 1.3fr;gap:34px 64px}
+#visit form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#visit .full{grid-column:1/-1}
+#visit .btn{background:var(--ink);color:#fff}#visit .btn:hover{background:#0b1f1e}
+#done{background:#fff;padding:26px}#done pre{white-space:pre-wrap;font:inherit;margin:14px 0 18px;padding:14px;background:#f3f6f5}
+.err{color:#8a1010;font-weight:600;font-size:15px;margin-top:4px}
+footer{background:var(--ink);color:#fff;padding-block:34px}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 60px;justify-content:space-between}
+@media(max-width:760px){#visit .g{grid-template-columns:1fr}}@media(max-width:460px){#visit form{grid-template-columns:1fr}}
+</style>
+<section id="visit"><div class="in g"><div class="f" style="align-content:start"><h2>Book a home visit</h2><p>Tell us what you're planning. On a live site, this request would reach the studio by email or WhatsApp.</p></div>
+<div><form id="form" novalidate>
+<div><label for="name">Your name</label><input id="name" autocomplete="name"><div class="err" id="nameE" role="alert"></div></div>
+<div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel"><div class="err" id="phoneE" role="alert"></div></div>
+<div><label for="kind">Space</label><select id="kind"><option>2 BHK flat</option><option>3 BHK flat</option><option>Villa or row house</option><option>Shop, café or office</option></select></div>
+<div><label for="when">Start work</label><select id="when"><option>As soon as possible</option><option>In 1 to 3 months</option><option>Later, just planning</option></select></div>
+<div class="full"><label for="note">Anything we should know?</label><textarea id="note" rows="3"></textarea></div>
+<div class="full"><button class="btn">Request a visit</button></div></form>
+<div id="done" hidden tabindex="-1"><h3>This is what the studio would receive</h3><pre id="msg"></pre><p style="margin-bottom:16px">Nothing was sent, because this is a sample site.</p><button class="btn" id="again" type="button">Start again</button></div></div></div></section>
+</main>
+<footer><div class="in"><div><h3>Kadapa Rooms</h3><p>Sample interior design studio, Pune</p></div><div><h3>Website by Diksha</h3><p><a href="tel:+918269329173">+91 82693 29173</a></p></div></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement.style;
+const P={wall:['Wall',[['#2b7a74','teal'],['#d98a78','rose plaster'],['#e3b23c','turmeric'],['#3c4f7c','indigo']]],sofa:['Sofa',[['#f2a48c','coral'],['#f3ead9','cotton'],['#8c3b2e','brick'],['#3f7d58','leaf']]],floor:['Floor',[['#e9e2d6','ivory terrazzo'],['#b9c7c0','sage terrazzo'],['#d99c86','pink terrazzo']]]};
+const S={wall:0,sofa:0,floor:0};
+$('pick').innerHTML=Object.entries(P).map(([k,[n,c]])=>`<fieldset><legend>${n}</legend><div class="sw">${c.map(([h,t],i)=>`<button type="button" style="--c:${h}" data-k="${k}" data-i="${i}" aria-label="${n}: ${t}"></button>`).join('')}</div></fieldset>`).join('')+'<output id="combo"></output>';
+let an,last;const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.body.classList.contains('still');
+const roll=()=>{const c=P.wall[1][S.wall][0],w=$('wipe');if(c==last)return;if(an){R.setProperty('--wall',last);an.cancel();an=0}last=c;if(calm()){R.setProperty('--wall',c);return}w.style.fill=c;an=w.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:750,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'})};
+const hop=()=>{if(!calm())$('sofaG').animate([{transform:'scale(1,1)'},{transform:'scale(1.025,.94)'},{transform:'scale(.99,1.03)'},{transform:'scale(1,1)'}],{duration:420,easing:'ease-out'})};
+const paint=()=>{for(const k in S)if(k!='wall')R.setProperty('--'+k,P[k][1][S[k]][0]);document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.k]==b.dataset.i));const n=k=>P[k][1][S[k]][1];$('combo').textContent=`You picked ${n('wall')} walls, a ${n('sofa')} sofa and ${n('floor')}.`};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]=+b.dataset.i;paint();if(b.dataset.k=='wall')roll();if(b.dataset.k=='sofa')hop()}};last=P.wall[1][0][0];paint();
+$('still').onclick=e=>{const on=document.body.classList.toggle('still');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Play animation':'Pause animation'};
+
+const floor=(c,y=320)=>`<rect y="${y}" width="640" height="${400-y}" fill="${c}"/><rect y="${y}" width="640" height="7" fill="#14312f" opacity=".15"/>`;
+const art={
+kitchen:`<rect width="640" height="400" fill="#f2c4b3"/>${floor('#e9e2d6')}<path d="M0 60h400v92H0z" fill="#1f6460"/><path d="M100 60v92M200 60v92M300 60v92" stroke="#14312f" stroke-width="3" opacity=".5"/><path d="M0 152h400v8H0z" fill="#14312f" opacity=".25"/><path d="M0 206h640v14H0z" fill="#14312f"/><path d="M0 220h640v112H0z" fill="#1f6460"/><path d="M128 220v112M256 220v112M384 220v112M512 220v112" stroke="#14312f" stroke-width="3" opacity=".5"/><path d="M50 238h30M178 238h30M306 238h30M434 238h30M562 238h30" stroke="#f5a800" stroke-width="5"/><rect x="450" y="40" width="150" height="126" fill="#fff"/><rect x="460" y="50" width="130" height="106" fill="#ffe1a3"/><path d="M460 156v-30q40-30 70-8t60-10v48z" fill="#5fa07c"/><path d="M525 50v106" stroke="#fff" stroke-width="6"/><path d="M270 206v-34q0-8 8-8h52q8 0 8 8v34z" fill="#c9cfcc"/><path d="M318 164h12q8 0 8 8v34h-20z" fill="#8f9b97"/><path d="M338 176h18" stroke="#14312f" stroke-width="6"/><path d="M90 206q-6-34 20-34t20 34z" fill="#c9503d"/><path d="M104 172q-22-20-14-44 20 16 18 44zM112 172q2-30 24-38 4 26-20 38z" fill="#46976a"/>`,
+bed:`<rect width="640" height="400" fill="#3c4f7c"/>${floor('#c98f63')}<path d="M70 330V130a120 120 0 0 1 240 0v200z" transform="translate(130)" fill="#2c3b61"/><path d="M150 210q0-30 30-30h280q30 0 30 30v90H150z" fill="#b77b50"/><rect x="180" y="226" width="124" height="54" rx="16" fill="#fff"/><rect x="336" y="226" width="124" height="54" rx="16" fill="#fff"/><path d="M140 276h360q20 0 20 20v62H120v-62q0-20 20-20z" fill="#f3ead9"/><path d="M120 304h400v54H120z" fill="#f5a800"/><path d="M120 304h400v10H120z" fill="#14312f" opacity=".12"/><path d="M134 358v16M506 358v16" stroke="#7a4a2c" stroke-width="12"/><path d="M70 0v110M570 0v110" stroke="#f3ead9" stroke-width="3"/><circle cx="70" cy="132" r="26" fill="#ffe7a8"/><circle cx="570" cy="132" r="26" fill="#ffe7a8"/><rect x="36" y="286" width="68" height="70" fill="#b77b50"/><rect x="536" y="286" width="68" height="70" fill="#b77b50"/><path d="M36 318h68M536 318h68" stroke="#7a4a2c" stroke-width="4"/>`,
+cafe:`<rect width="640" height="400" fill="#c9503d"/>${floor('#e9e2d6',300)}<rect x="40" y="40" width="250" height="180" fill="#14312f"/><path d="M40 100h250M40 160h250" stroke="#b77b50" stroke-width="9"/><path d="M62 96V66h20v30zM96 96V56h22v40zM136 96V70h26v26zM62 155v-34h26v34zM106 155v-24h40v24zM170 155v-38h18v38zM204 96V60h18v36zM236 96V74h32v22zM206 155v-28h50v28zM66 215v-32h32v32zM120 215v-40h18v40zM160 215v-26h50v26z" fill="#f2c4b3"/><g class="pend" style="transform-origin:360px 0"><path d="M360 0v70" stroke="#14312f" stroke-width="4"/><path d="M326 104a34 36 0 0 1 68 0z" fill="#f5a800"/></g><g class="pend" style="transform-origin:470px 0"><path d="M470 0v96" stroke="#14312f" stroke-width="4"/><path d="M436 130a34 36 0 0 1 68 0z" fill="#f5a800"/></g><g class="pend" style="transform-origin:580px 0"><path d="M580 0v70" stroke="#14312f" stroke-width="4"/><path d="M546 104a34 36 0 0 1 68 0z" fill="#f5a800"/></g><path d="M20 226h310v110H20z" fill="#2b7a74"/><path d="M10 216h330v14H10z" fill="#f3ead9"/><path d="M60 230v106M100 230v106M140 230v106M180 230v106M220 230v106M260 230v106M300 230v106" stroke="#14312f" stroke-width="3" opacity=".3"/><ellipse cx="480" cy="360" rx="96" ry="12" fill="#14312f" opacity=".2"/><path d="M480 256v100" stroke="#14312f" stroke-width="10"/><ellipse cx="480" cy="254" rx="84" ry="12" fill="#f3ead9"/><path d="M462 246v-20h30v20z" fill="#fff"/><path d="M372 270h52v12h-52zM378 282l-8 76M418 282l8 76M372 270v-60M540 270h52v12h-52zM546 282l-8 76M586 282l8 76M592 270v-60" stroke="#14312f" stroke-width="7" fill="#14312f"/>`,
+study:`<rect width="640" height="400" fill="#e3b23c"/>${floor('#8b5a3a')}<rect x="370" y="30" width="240" height="292" fill="#fff"/><path d="M370 100h240M370 172h240M370 244h240M490 30v292" stroke="#14312f" stroke-width="6"/><path d="M382 96V50h12v46zM398 96V44h16v52zM418 96V56h10v40zM502 96V60h44v36zM560 96V48h14v48zM382 168v-40h34v40zM430 168v-50h12v50zM446 168v-44h16v44zM506 168v-48h14v48zM524 168v-40h18v40zM384 240v-44h14v44zM402 240v-50h12v50zM520 240v-34h56v34zM384 316v-46h80v46zM506 316v-50h14v50zM526 316v-44h16v44z" fill="#c9503d"/><path d="M418 96V56h10v40zM560 96V48h14v48zM446 168v-44h16v44zM402 240v-50h12v50zM506 316v-50h14v50z" fill="#1f6460"/><rect x="50" y="54" width="180" height="134" fill="#fff"/><rect x="60" y="64" width="160" height="114" fill="#bfe0dc"/><path d="M60 178v-40q50-40 90-12t70-12v64z" fill="#3d7f69"/><path d="M140 64v114" stroke="#fff" stroke-width="7"/><rect x="24" y="238" width="310" height="14" fill="#14312f"/><path d="M40 252v104M318 252v104" stroke="#14312f" stroke-width="9"/><path d="M84 238v-8h110v8zM96 230v-66h86v66z" fill="#14312f"/><rect x="102" y="170" width="74" height="54" fill="#f2c4b3"/><path d="M270 238v-40l-34-28" fill="none" stroke="#c9503d" stroke-width="7"/><path d="M216 182l36-30 8 28z" fill="#c9503d"/><path d="M148 366l30-40 30 40M178 326v-20" stroke="#fff" stroke-width="8" fill="none"/><path d="M138 296h80v16h-80zM206 220h16v80h-16z" fill="#2b7a74"/>`};
+const J=[['kitchen','Flat','A kitchen for two cooks','Moved the sink under the window and added a second counter.','2 BHK, 12 weeks, ₹7.8 lakh',1],['bed','Flat','A bedroom that stays dark','Built-in headboard, blackout lining and lamps you can reach.','3 BHK, 14 weeks, ₹13.5 lakh'],['cafe','Shop','A café in 320 sq ft','Folding tables and one long counter gave it 18 seats.','Café, 9 weeks, ₹6.4 lakh'],['study','Villa','A study behind the stairs','Unused landing turned into a desk, shelves and storage.','Villa, 6 weeks, ₹4.2 lakh',1]];
+let T='All';
+const show=()=>{const L=J.filter(j=>T=='All'||j[1]==T);$('tabs').innerHTML=['All','Flat','Villa','Shop'].map(t=>`<button type="button" aria-pressed="${t==T}">${t=='All'?t:t+'s'}</button>`).join('');$('grid').className=T=='All'?'':'f';$('grid').innerHTML=L.map(j=>`<article class="${j[5]?'w':''}"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: ${j[2]}">${art[j[0]]}</svg><h3>${j[2]}</h3><p>${j[3]}</p><p><b>${j[4]}</b></p></article>`).join('')};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){const i=[...$('tabs').children].indexOf(b);T=['All','Flat','Villa','Shop'][i];show();$('tabs').children[i].focus()}};show();
+
+const lakh=n=>'₹'+(n/1e5).toFixed(1)+' lakh';
+const calc=()=>{const a=+$('area').value,t=a*$('finish').value;$('areaV').textContent=a.toLocaleString('en-IN')+' sq ft';$('total').textContent=`₹${(t*.9/1e5).toFixed(1)} to ${(t*1.15/1e5).toFixed(1)} lakh`;$('split').innerHTML=[['Joinery',45],['Civil and electrical',25],['Finishes',20],['Design',10]].map(([n,p])=>`<div class="bar"><span>${n}</span><div><i style="width:${p*2}%"></i>${lakh(t*p/100)}</div></div>`).join('')};
+$('area').oninput=$('finish').onchange=calc;calc();
+
+$('form').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim(),p=$('phone').value.trim(),ok=p.replace(/\D/g,'').length>=10;$('nameE').textContent=n?'':'Enter your name.';$('phoneE').textContent=ok?'':'Enter a phone number with at least 10 digits.';if(!n||!ok){$(n?'phone':'name').focus();return}
+const c=k=>P[k][1][S[k]][1];$('msg').textContent=`New visit request\nName: ${n}\nPhone: ${p}\nSpace: ${$('kind').value}\nStart: ${$('when').value}\nBudget guide: ${$('total').textContent} for ${$('areaV').textContent}\nColours tried: ${c('wall')}, ${c('sofa')}, ${c('floor')}${$('note').value.trim()?'\nNote: '+$('note').value.trim():''}`;e.target.reset();e.target.hidden=true;$('done').hidden=false;$('done').focus()};
+$('again').onclick=()=>{$('done').hidden=true;$('form').hidden=false;$('name').focus()};
+}
+</script>
+</body>
+</html>
